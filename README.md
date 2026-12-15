@@ -4,11 +4,16 @@
 
 <h1 align="center">BrainStack Templates</h1>
 
-<p align="center"><b>Copy-paste brain files for your AI coding tools.</b><br>
-CLAUDE.md · AGENTS.md · GEMINI.md · Cursor rules (.mdc) · copilot-instructions.md</p>
+<p align="center"><b>Give your AI a brain — templates so Claude Code, Cursor, Copilot, Gemini CLI and Antigravity stop forgetting your project</b></p>
 
 <p align="center">
-  <a href="https://brainstack.pages.dev/generator/">Generator</a> ·
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="#templates"><img src="https://img.shields.io/badge/templates-35_(7_types_%C3%97_5_formats)-0f766e.svg" alt="Templates: 35 (7 types x 5 formats)"></a>
+  <a href="https://brainstack.pages.dev/generator/"><img src="https://img.shields.io/badge/generator-live_in_browser-4f46e5.svg" alt="Brain File Generator"></a>
+</p>
+
+<p align="center">
+  <a href="https://brainstack.pages.dev/generator/"><strong>Brain File Generator</strong></a> ·
   <a href="https://brainstack.pages.dev/guides/">Guides</a> ·
   <a href="https://brainstack.pages.dev/#newsletter">Newsletter</a> ·
   <a href="https://x.com/BrainStacksAI">@BrainStacksAI</a>
@@ -16,109 +21,110 @@ CLAUDE.md · AGENTS.md · GEMINI.md · Cursor rules (.mdc) · copilot-instructio
 
 ---
 
-Your AI forgets your project every time you open a new chat. A **brain file** fixes that: a short Markdown file in
-your repo that your AI tool loads automatically at the start of every session, with your stack, commands, rules,
-and where to keep memory. Write it once, and you stop re-explaining your project (and stop finding API keys in your code).
+Every new AI chat starts cold. A **brain file** is a concise Markdown file in your repository that your coding tool loads automatically—pinning your stack, commands, rules, and memory layout so you stop repeating yourself.
 
-This repo is a free library of ready-made brain files for common project types, in the format each tool expects.
-They're built with the same logic as the free [BrainStack Brain File Generator](https://brainstack.pages.dev/generator/),
-so you can start from a template here or generate a pre-filled one in your browser.
+Copy a template below, or pre-fill one in your browser with the free [BrainStack Brain File Generator](https://brainstack.pages.dev/generator/) (nothing is uploaded; downloads all 5 formats plus `docs/brain/` starter files in one zip).
 
-## Which tool reads which file?
+## 30-second quickstart
 
-| Tool | File it reads | Where it goes |
-|---|---|---|
-| **Claude Code** | `CLAUDE.md` | Project root (or `.claude/CLAUDE.md`). Global: `~/.claude/CLAUDE.md`. Supports `@path` imports; recent versions also read `AGENTS.md` when there's no `CLAUDE.md`. |
-| **AGENTS.md agents** (OpenAI Codex, Cursor, GitHub Copilot cloud agent, Google Antigravity, and others) | `AGENTS.md` | Project root. Nested `AGENTS.md` files in subfolders add folder rules. |
-| **Gemini CLI** and **Google Antigravity** | `GEMINI.md` | Project root and subfolders. Global: `~/.gemini/GEMINI.md`. Plain Markdown, no frontmatter. |
-| **Cursor** | `.cursor/rules/*.mdc` | Must be `.mdc` with frontmatter (`description`, `globs`, `alwaysApply`). Cursor also reads `AGENTS.md`. |
-| **GitHub Copilot** | `.github/copilot-instructions.md` | Repository-wide. Path-specific: `.github/instructions/*.instructions.md` with `applyTo`. |
+1. **Pick a template folder** from the [Templates](#templates) table below.
+2. **Copy the file(s) to the exact path in your project root:**
+   - Claude Code → `CLAUDE.md`
+   - AGENTS.md agents → `AGENTS.md`
+   - Gemini CLI / Antigravity → `GEMINI.md`
+   - Cursor → `.cursor/rules/project.mdc`
+   - GitHub Copilot → `.github/copilot-instructions.md`
+3. **Fill every `TODO`** with your real versions, commands, and constraints. Delete lines that do not apply (aim for under ~150 lines).
+4. **Commit it to git** (and optionally copy [`memory/docs/`](memory/docs/) into your project root for persistent session handoffs).
 
-Not sure? Start with **`AGENTS.md`**: the most tools read it. More detail: [GEMINI.md vs CLAUDE.md vs AGENTS.md vs Cursor rules vs Copilot](https://brainstack.pages.dev/guides/ai-rules-file-formats/).
-
-## Templates
-
-Every project type comes in all five formats. Same rules, each tool's file name and format.
-
-| Project type | Claude Code | AGENTS.md | Gemini / Antigravity | Cursor | Copilot |
-|---|---|---|---|---|---|
-| [Vibe-coded web app](templates/web-app/) | [CLAUDE.md](templates/web-app/CLAUDE.md) | [AGENTS.md](templates/web-app/AGENTS.md) | [GEMINI.md](templates/web-app/GEMINI.md) | [project.mdc](templates/web-app/.cursor/rules/project.mdc) | [copilot-instructions.md](templates/web-app/.github/copilot-instructions.md) |
-| [Godot game](templates/godot-game/) | [CLAUDE.md](templates/godot-game/CLAUDE.md) | [AGENTS.md](templates/godot-game/AGENTS.md) | [GEMINI.md](templates/godot-game/GEMINI.md) | [project.mdc](templates/godot-game/.cursor/rules/project.mdc) | [copilot-instructions.md](templates/godot-game/.github/copilot-instructions.md) |
-| [Unity game](templates/unity-game/) | [CLAUDE.md](templates/unity-game/CLAUDE.md) | [AGENTS.md](templates/unity-game/AGENTS.md) | [GEMINI.md](templates/unity-game/GEMINI.md) | [project.mdc](templates/unity-game/.cursor/rules/project.mdc) | [copilot-instructions.md](templates/unity-game/.github/copilot-instructions.md) |
-| [Discord bot](templates/discord-bot/) | [CLAUDE.md](templates/discord-bot/CLAUDE.md) | [AGENTS.md](templates/discord-bot/AGENTS.md) | [GEMINI.md](templates/discord-bot/GEMINI.md) | [project.mdc](templates/discord-bot/.cursor/rules/project.mdc) | [copilot-instructions.md](templates/discord-bot/.github/copilot-instructions.md) |
-| [Python / data / automation](templates/python-data/) | [CLAUDE.md](templates/python-data/CLAUDE.md) | [AGENTS.md](templates/python-data/AGENTS.md) | [GEMINI.md](templates/python-data/GEMINI.md) | [project.mdc](templates/python-data/.cursor/rules/project.mdc) | [copilot-instructions.md](templates/python-data/.github/copilot-instructions.md) |
-| [Mobile app (Expo / React Native)](templates/mobile-app/) | [CLAUDE.md](templates/mobile-app/CLAUDE.md) | [AGENTS.md](templates/mobile-app/AGENTS.md) | [GEMINI.md](templates/mobile-app/GEMINI.md) | [project.mdc](templates/mobile-app/.cursor/rules/project.mdc) | [copilot-instructions.md](templates/mobile-app/.github/copilot-instructions.md) |
-| [General (any project)](templates/general/) | [CLAUDE.md](templates/general/CLAUDE.md) | [AGENTS.md](templates/general/AGENTS.md) | [GEMINI.md](templates/general/GEMINI.md) | [project.mdc](templates/general/.cursor/rules/project.mdc) | [copilot-instructions.md](templates/general/.github/copilot-instructions.md) |
-
-### Extras
-
-| Folder | What's inside |
-|---|---|
-| [`memory/`](memory/) | A `docs/brain/` memory folder (`NOW.md` handoff, decision log, architecture, gotchas, glossary). Every template tells the AI to use it. |
-| [`extras/one-source-of-truth/`](extras/one-source-of-truth/) | Use several AI tools on one repo with a single `AGENTS.md` plus tiny pointer files (`CLAUDE.md` with `@AGENTS.md`, Gemini CLI `settings.json`, and more). |
-| [`extras/scoped-rules/`](extras/scoped-rules/) | Rules that load only for some files: Cursor `globs`, Claude Code `.claude/rules` `paths`, Copilot `applyTo`, Antigravity `.agents/rules` triggers. |
-| [`extras/global/`](extras/global/) | A personal "about me" file for `~/.claude/CLAUDE.md` or `~/.gemini/GEMINI.md`. |
-
-## How to use
-
-1. **Pick your project type** in the table above and open the file for your tool.
-2. **Copy it to the same path in your project.** `CLAUDE.md`, `AGENTS.md`, and `GEMINI.md` go in the root;
-   the Cursor file goes in `.cursor/rules/`; the Copilot file goes in `.github/`.
-3. **Replace every `TODO`.** Put in your real versions and commands. Exact versions are what stop your AI from writing outdated code.
-4. **Delete what doesn't apply.** Shorter files get followed better. Aim for under ~150 lines.
-5. **Copy [`memory/docs/`](memory/docs/)** into your project root if you want the AI to keep session notes and a decision log.
-6. **Test it.** Start a fresh session and ask: *"What are the rules for this project, and what command runs the tests?"*
-   If the answer doesn't match your file, it isn't loaded.
-7. **Commit it.** Your AI's brain is now versioned and backed up with your code.
-
-Prefer not to edit by hand? The [Brain File Generator](https://brainstack.pages.dev/generator/) fills all of this in from a short form, in your browser. Nothing is uploaded.
-
-Or grab one from the command line, for example:
+Verify it loaded in a fresh session: ask *"What are the rules for this project, and what command runs the tests?"*
 
 ```bash
 curl -fsSL -o AGENTS.md https://raw.githubusercontent.com/TheRealSnouk/brainstack-templates/main/templates/web-app/AGENTS.md
 ```
 
-## Tips that make brain files actually work
+## Templates
 
-- **Be specific.** "Run `npm test` before saying you're done" beats "test your changes".
-- **Pin versions.** "Godot 4.5, never Godot 3 syntax" saves hours.
-- **Write security rules down.** No secrets in code, only deploy the build folder, ask before destructive commands.
-- **Grow it from mistakes.** When you correct the AI on the same thing twice, add a rule.
-- **No secrets in brain files, ever.** They're committed to git and sent to the model.
+Every project type ships in all 5 formats with identical rules formatted for each tool.
 
-## Learn more
+| Project type | Who it's for | Formats |
+|---|---|---|
+| [`web-app`](templates/web-app/) | Builders shipping Vite, vanilla JS, or React sites and static web apps | [CLAUDE.md](templates/web-app/CLAUDE.md) · [AGENTS.md](templates/web-app/AGENTS.md) · [GEMINI.md](templates/web-app/GEMINI.md) · [project.mdc](templates/web-app/.cursor/rules/project.mdc) · [copilot-instructions.md](templates/web-app/.github/copilot-instructions.md) |
+| [`mobile-app`](templates/mobile-app/) | Cross-platform iOS/Android devs (Expo / React Native or Flutter) protecting permissions & signing keys | [CLAUDE.md](templates/mobile-app/CLAUDE.md) · [AGENTS.md](templates/mobile-app/AGENTS.md) · [GEMINI.md](templates/mobile-app/GEMINI.md) · [project.mdc](templates/mobile-app/.cursor/rules/project.mdc) · [copilot-instructions.md](templates/mobile-app/.github/copilot-instructions.md) |
+| [`discord-bot`](templates/discord-bot/) | Bot makers on Node.js + discord.js v14 keeping tokens out of code and intents minimal | [CLAUDE.md](templates/discord-bot/CLAUDE.md) · [AGENTS.md](templates/discord-bot/AGENTS.md) · [GEMINI.md](templates/discord-bot/GEMINI.md) · [project.mdc](templates/discord-bot/.cursor/rules/project.mdc) · [copilot-instructions.md](templates/discord-bot/.github/copilot-instructions.md) |
+| [`godot-game`](templates/godot-game/) | Indie devs on Godot 4 + GDScript pinning engine versions so AI avoids Godot 3 syntax | [CLAUDE.md](templates/godot-game/CLAUDE.md) · [AGENTS.md](templates/godot-game/AGENTS.md) · [GEMINI.md](templates/godot-game/GEMINI.md) · [project.mdc](templates/godot-game/.cursor/rules/project.mdc) · [copilot-instructions.md](templates/godot-game/.github/copilot-instructions.md) |
+| [`unity-game`](templates/unity-game/) | Unity C# devs protecting `.unity` scenes, prefabs, and `.meta` files from raw edits | [CLAUDE.md](templates/unity-game/CLAUDE.md) · [AGENTS.md](templates/unity-game/AGENTS.md) · [GEMINI.md](templates/unity-game/GEMINI.md) · [project.mdc](templates/unity-game/.cursor/rules/project.mdc) · [copilot-instructions.md](templates/unity-game/.github/copilot-instructions.md) |
+| [`python-data`](templates/python-data/) | Data/automation builders keeping raw datasets read-only and transformations reproducible | [CLAUDE.md](templates/python-data/CLAUDE.md) · [AGENTS.md](templates/python-data/AGENTS.md) · [GEMINI.md](templates/python-data/GEMINI.md) · [project.mdc](templates/python-data/.cursor/rules/project.mdc) · [copilot-instructions.md](templates/python-data/.github/copilot-instructions.md) |
+| [`general`](templates/general/) | Anyone starting a custom stack who wants a clean, neutral rule skeleton | [CLAUDE.md](templates/general/CLAUDE.md) · [AGENTS.md](templates/general/AGENTS.md) · [GEMINI.md](templates/general/GEMINI.md) · [project.mdc](templates/general/.cursor/rules/project.mdc) · [copilot-instructions.md](templates/general/.github/copilot-instructions.md) |
 
-- [What a brain file is (and why your AI keeps forgetting)](https://brainstack.pages.dev/guides/what-is-a-brain-file/)
-- [GEMINI.md vs CLAUDE.md vs AGENTS.md vs Cursor rules vs Copilot instructions](https://brainstack.pages.dev/guides/ai-rules-file-formats/)
-- [How to write a GEMINI.md for Gemini CLI and Antigravity](https://brainstack.pages.dev/guides/gemini-md-gemini-cli-antigravity/)
-- [Set up your AI for a vibe-coded web app in 10 minutes](https://brainstack.pages.dev/guides/vibe-coded-web-app-setup/)
-- [Set up an AI agent for a Godot or Unity game project](https://brainstack.pages.dev/guides/game-dev-ai-setup-godot-unity/)
-- [Set up AI for a Discord bot project](https://brainstack.pages.dev/guides/discord-bot-ai-setup/)
-- [Give your AI long-term memory (and back it up)](https://brainstack.pages.dev/guides/ai-long-term-memory-backup/)
+### Extras
 
-Official docs: [Claude Code memory](https://code.claude.com/docs/en/memory) ·
-[AGENTS.md](https://agents.md) ·
-[Gemini CLI GEMINI.md](https://geminicli.com/docs/cli/gemini-md/) ·
-[Antigravity rules](https://antigravity.google/docs/rules/) ·
-[Cursor rules](https://cursor.com/docs/context/rules) ·
-[Copilot custom instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions)
+| Folder | What's inside |
+|---|---|
+| [`memory/`](memory/) | Starter `docs/brain/` folder with session handoff, decision log, architecture, gotchas, and glossary templates |
+| [`extras/one-source-of-truth/`](extras/one-source-of-truth/) | Single `AGENTS.md` plus thin pointer files (`CLAUDE.md` with `@AGENTS.md`, Gemini CLI `settings.json`, Copilot pointer) |
+| [`extras/scoped-rules/`](extras/scoped-rules/) | Path/glob-scoped rule examples (Cursor `globs`, Claude `.claude/rules`, Copilot `applyTo`, Antigravity `.agents/rules`) |
+| [`extras/global/`](extras/global/) | Personal `about-me.md` rules for `~/.claude/CLAUDE.md` or `~/.gemini/GEMINI.md` |
 
-AI tools change fast. These templates were checked against the official docs in October 2026; if something behaves
-differently, please [open an issue](https://github.com/TheRealSnouk/brainstack-templates/issues).
+## Project memory folder (`docs/brain/`)
 
-## Get new templates by email
+Your brain file holds **rules**; `docs/brain/` holds **what agents learn** across sessions. Copy [`memory/docs/`](memory/docs/) into your repo root:
 
-The free [BrainStack newsletter](https://brainstack.pages.dev/#newsletter) sends one short email when there's a new
-guide, template, or AI setup trick worth stealing. Subscribers also get the **Brain File Starter Pack**: these templates
-in one zip, plus a printable quickstart.
+| File | Purpose |
+|---|---|
+| [`docs/brain/NOW.md`](memory/docs/brain/NOW.md) | Live session handoff contract (`Done`, `Next`, `Open questions`) |
+| [`docs/brain/decisions.md`](memory/docs/brain/decisions.md) | Append-only decision log (`Date`, `Decision`, `Why`, `Alternatives considered`) |
+| [`docs/brain/gotchas.md`](memory/docs/brain/gotchas.md) | Cost-time-once pitfalls so later sessions do not repeat them |
+| [`docs/brain/architecture.md`](memory/docs/brain/architecture.md) | Short system overview, code map, and data flow |
+| [`docs/brain/glossary.md`](memory/docs/brain/glossary.md) | Project-specific terms that tools should use consistently |
 
-## Contributing
+### Read-first / update-last loop
 
-Fixes and new templates are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+1. **Session start (read first):** Open `docs/brain/NOW.md` and run `git status` before editing. Trust on-disk state and `NOW.md` over stale chat history.
+2. **During work:** Append non-obvious choices to `decisions.md` (never rewrite prior entries) and one-line traps to `gotchas.md`.
+3. **Session end (update last):** Refresh `NOW.md` with **Done**, **Next**, and **Open questions** before handing off.
 
-## License
+### Multi-agent handoff example: Antigravity → Hermes
 
-[MIT](LICENSE). Use these in any project, commercial or not. No attribution required (but a star helps others find it ⭐).
+**Antigravity ends its session** by updating `docs/brain/NOW.md`:
+
+```markdown
+## Last session (2026-12-14)
+- Done: Added Stripe Checkout endpoint (`functions/api/checkout.js`) and unit test
+- Not finished: Webhook handler not wired yet
+
+## Next up
+1. Implement `functions/api/stripe-webhook.js` verifying `Stripe-Signature`
+2. Add mocked webhook test in `tests/checkout.test.mjs`
+
+## Open questions
+- Should completed sponsors land on `/sponsor/?paid=<plan>` or a dedicated `/sponsor/thanks/` page?
+```
+
+**Hermes starts the next session** by reading `docs/brain/NOW.md`, checking `git status` (never overwriting uncommitted edits), scanning `gotchas.md`, and picking up directly at item #1—leaving the open question flagged instead of guessing.
+
+## Which file does my tool read?
+
+| Tool | Filename | Location |
+|---|---|---|
+| **Claude Code** | `CLAUDE.md` | Project root (or `.claude/CLAUDE.md`); global `~/.claude/CLAUDE.md` (also reads `AGENTS.md` when no `CLAUDE.md` exists; supports `@path` imports) |
+| **AGENTS.md agents** (Codex, Cursor, Copilot cloud agent, Antigravity, others) | `AGENTS.md` | Project root; nested `AGENTS.md` files add folder-scoped rules |
+| **Gemini CLI & Google Antigravity** | `GEMINI.md` | Project root and subfolders; global `~/.gemini/GEMINI.md` (plain Markdown, no frontmatter) |
+| **Cursor** | `.cursor/rules/project.mdc` | `.cursor/rules/*.mdc` with YAML frontmatter (`description`, `globs`, `alwaysApply`); also reads `AGENTS.md` |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | `.github/` directory; path-specific rules go in `.github/instructions/*.instructions.md` with `applyTo` |
+
+Not sure where to start? Use **`AGENTS.md`** — the widest set of tools reads it. Full comparison: [GEMINI.md vs CLAUDE.md vs AGENTS.md vs Cursor rules vs Copilot](https://brainstack.pages.dev/guides/ai-rules-file-formats/).
+
+## Guides & official docs
+
+- Guides: [What a brain file is](https://brainstack.pages.dev/guides/what-is-a-brain-file/) · [Rules file formats](https://brainstack.pages.dev/guides/ai-rules-file-formats/) · [GEMINI.md for Gemini CLI & Antigravity](https://brainstack.pages.dev/guides/gemini-md-gemini-cli-antigravity/) · [Vibe-coded web app setup](https://brainstack.pages.dev/guides/vibe-coded-web-app-setup/) · [Godot & Unity setup](https://brainstack.pages.dev/guides/game-dev-ai-setup-godot-unity/) · [Discord bot setup](https://brainstack.pages.dev/guides/discord-bot-ai-setup/) · [Long-term memory & backups](https://brainstack.pages.dev/guides/ai-long-term-memory-backup/)
+- Official docs: [Claude Code memory](https://code.claude.com/docs/en/memory) · [AGENTS.md](https://agents.md) · [Gemini CLI GEMINI.md](https://geminicli.com/docs/cli/gemini-md/) · [Antigravity rules](https://antigravity.google/docs/rules/) · [Cursor rules](https://cursor.com/docs/context/rules) · [Copilot custom instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions)
+
+Updates & starter pack zip: [BrainStack newsletter](https://brainstack.pages.dev/#newsletter) · Found a doc change? [Open an issue](https://github.com/TheRealSnouk/brainstack-templates/issues).
+
+## Contributing & License
+
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md). Fixes, updated tool docs, and new project types are welcome.
+- **License:** [MIT](LICENSE) — free to use in personal or commercial projects.
 
 <sub>BrainStack is independent and not affiliated with Anthropic, Google, OpenAI, Cursor (Anysphere), or GitHub. Product names are trademarks of their owners.</sub>
