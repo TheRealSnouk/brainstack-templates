@@ -144,6 +144,8 @@ in one zip, plus a printable quickstart.
 
 Fixes and new templates are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Also see [FAQ.md](FAQ.md) and [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 [MIT](LICENSE). Use these in any project, commercial or not. No attribution required (but a star helps others find it ⭐).
