@@ -56,6 +56,7 @@ Every project type comes in all five formats. Same rules, each tool's file name 
 | Folder | What's inside |
 |---|---|
 | [`memory/`](memory/) | A `docs/brain/` memory folder (`NOW.md` handoff, decision log, architecture, gotchas, glossary). Every template tells the AI to use it. |
+| [`templates/claude-code-skill/`](templates/claude-code-skill/) | Real installable [Claude Code skill](templates/claude-code-skill/.claude/skills/brain-folder/SKILL.md) (`.claude/skills/brain-folder/SKILL.md`) for the `docs/brain/` session-start, decision/gotcha logging, and `NOW.md` handoff workflow. |
 | [`extras/one-source-of-truth/`](extras/one-source-of-truth/) | Use several AI tools on one repo with a single `AGENTS.md` plus tiny pointer files (`CLAUDE.md` with `@AGENTS.md`, Gemini CLI `settings.json`, and more). |
 | [`extras/scoped-rules/`](extras/scoped-rules/) | Rules that load only for some files: Cursor `globs`, Claude Code `.claude/rules` `paths`, Copilot `applyTo`, Antigravity `.agents/rules` triggers. |
 | [`extras/global/`](extras/global/) | A personal "about me" file for `~/.claude/CLAUDE.md` or `~/.gemini/GEMINI.md`. |

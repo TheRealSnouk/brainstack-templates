@@ -10,9 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), dat
 
 ### Added
 - `templates/api-backend/` (Node / Postgres API backend) across all five tool formats (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursor/rules/project.mdc`, `.github/copilot-instructions.md`) and `templates/api-backend/README.md`, covering auth, validation, consistent error envelopes, rate limiting, forward-only migrations, env/secrets rules, integration tests, deployment, and `docs/brain/` handoff rules.
+- `templates/claude-code-skill/` with an installable Claude Code Agent Skill (`.claude/skills/brain-folder/SKILL.md`), its starter brain files (`.claude/skills/brain-folder/templates/`: `NOW.md`, `decisions.md`, `gotchas.md`, `architecture.md`, `glossary.md`), and installation `README.md` automating the `docs/brain/` session-start, decision/gotcha logging, and `NOW.md` handoff workflow.
 
 ### Changed
-- Added the `api-backend` template set to the root `README.md` templates table.
+- Added the `api-backend` template set to the root `README.md` templates table and linked `templates/claude-code-skill/` from the `Extras` table.
 
 ## [2026-12-15]
 
