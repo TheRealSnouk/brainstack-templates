@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), dat
 
 ## [Unreleased]
 
+## [2026-12-17]
+
+### Added
+- `templates/api-backend/` (Node / Postgres API backend) across all five tool formats (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursor/rules/project.mdc`, `.github/copilot-instructions.md`) and `templates/api-backend/README.md`, covering auth, validation, consistent error envelopes, rate limiting, forward-only migrations, env/secrets rules, integration tests, deployment, and `docs/brain/` handoff rules.
+
+### Changed
+- Added the `api-backend` template set to the root `README.md` templates table.
+
 ## [2026-12-15]
 
 ### Added
