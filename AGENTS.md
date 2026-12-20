@@ -18,3 +18,14 @@ A library of copy-paste brain/rules files for AI coding tools. Content is Markdo
 - Keep templates short (under ~150 lines) and specific
 - Never add secrets, personal data, or promotional links inside templates
 - Update the tables in README.md when adding a project type
+
+## Brain (this repo's own memory)
+- `docs/brain/NOW.md` — current state, next steps, open questions.
+- `docs/brain/architecture.md` — how templates/memory/extras fit together.
+- `docs/brain/decisions.md` — dated decisions; append, never rewrite.
+- `docs/brain/gotchas.md` — traps (five-format sync, template-vs-live files).
+- `docs/brain/glossary.md` — project terms in Dan's words.
+- Preserve-first: additions/appends only; never delete or overwrite
+  existing templates or docs without Dan's explicit say-so. The brain
+  above is about THIS repo; `memory/docs/brain/` remains template content
+  for users and is not this repo's memory.
