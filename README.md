@@ -153,3 +153,13 @@ Also see [FAQ.md](FAQ.md) and [CHANGELOG.md](CHANGELOG.md).
 [MIT](LICENSE). Use these in any project, commercial or not. No attribution required (but a star helps others find it ⭐).
 
 <sub>BrainStack is independent and not affiliated with Anthropic, Google, OpenAI, Cursor (Anysphere), or GitHub. Product names are trademarks of their owners.</sub>
+## Support BrainStack
+
+BrainStack's templates, guides, and generator are free. If they saved you time, chip in once to help keep them free and up to date. Checkout is handled securely by Stripe:
+
+- [Support with $5](https://brainstack.pages.dev/api/checkout?plan=support-5)
+- [Support with $10](https://brainstack.pages.dev/api/checkout?plan=support-10)
+- [Support with $15](https://brainstack.pages.dev/api/checkout?plan=support-15)
+
+One-time support, no subscription. Want to reach BrainStack readers instead? See the [sponsorship options](https://brainstack.pages.dev/sponsor/).
+
