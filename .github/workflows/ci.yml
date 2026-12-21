@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate templates
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate templates and README links
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          from urllib.parse import unquote
+          errors = []
+          for path in Path('.').rglob('*'):
+              if '.git' in path.parts or not path.is_file():
+                  continue
+              if path.suffix in ('.md', '.mdc') and not path.read_text(encoding='utf-8', errors='replace').strip():
+                  errors.append(f'empty template: {path}')
+              elif path.suffix == '.json':
+                  try:
+                      json.loads(path.read_text(encoding='utf-8'))
+                  except Exception as exc:
+                      errors.append(f'invalid json {path}: {exc}')
+          readme = Path('README.md').read_text(encoding='utf-8')
+          for target in re.findall(r'\]\(([^)]+)\)', readme):
+              target = target.strip().strip('<>')
+              if target.startswith(('http://', 'https://', '#', 'mailto:')):
+                  continue
+              local = unquote(target.split('#')[0])
+              if local and not Path(local).exists():
+                  errors.append(f'broken README link: {target}')
+          print('\n'.join(errors) if errors else 'all templates validated')
+          sys.exit(1 if errors else 0)
+          PY
