@@ -1,2 +1,20 @@
 .DS_Store
 Thumbs.db
+
+# caches, scratch and local junk (repo safety sweep 2026-12-26)
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+.venv/
+scratch/
+tmp/
+*.tmp
+*.bak
+*.log
+
+# credential hygiene - templates ship placeholders, never values
+.env
+.env.*
+*.key
+*.pem
