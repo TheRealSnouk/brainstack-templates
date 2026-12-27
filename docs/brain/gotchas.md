@@ -8,7 +8,7 @@
   a category error that has to be caught in review.
 - **Own brain vs template brain:** `docs/brain/` (this repo's memory) vs
   `memory/docs/brain/` (user template). Writing real project state into
-  the template ships Dan's context to every user.
+  the template ships owner's context to every user.
 - **Relative links break on copy:** templates are copied out of this repo;
   links that only resolve inside it will 404 for users. Prefer plain
   paths/instructions inside template files.

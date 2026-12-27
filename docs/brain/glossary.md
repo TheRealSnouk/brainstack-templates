@@ -13,4 +13,4 @@
 - **Own brain vs template brain** — `docs/brain/` is this repo's memory;
   `memory/docs/brain/` is template content for users. Never confuse them.
 - **Preserve-first** — additions/appends only; never delete or overwrite
-  Dan's existing data without explicit say-so.
+  owner's existing data without explicit say-so.
