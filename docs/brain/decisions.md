@@ -14,5 +14,5 @@ User-facing release notes belong in `CHANGELOG.md`, not here.
 
 ## 2026-12-20
 - Own brain added (`docs/brain/` + append-only pointer in root
-  `AGENTS.md`), preserve-first, in the rollout across all of Dan's
+  `AGENTS.md`), preserve-first, in the rollout across all of owner's
   non-fork repos. Templates, memory, extras, and docs untouched.

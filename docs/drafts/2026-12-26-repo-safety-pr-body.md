@@ -1,6 +1,6 @@
 # brainstack-templates: .gitignore hardening + verified audit (2026-12-26)
 
-Branch: `feat/repo-safety-2026-12-26` (cut from `main` @ `9dd71d4`). PR into `main`. **Nothing merged by Hermes; Roger reviews, Dan approves.**
+Branch: `feat/repo-safety-2026-12-26` (cut from `main` @ `9dd71d4`). PR into `main`. **Nothing merged by Hermes; Roger reviews, owner approves.**
 
 This is the account's only **public** product repo with a license, so it is also the safest place to trial the branch ruleset proposed below.
 
@@ -47,12 +47,12 @@ Recommended trial repo, because the rules endpoints work (public repo) and nothi
 }
 ```
 
-UI equivalent: Settings -> Rules -> Rulesets -> Add. Target `Branches`, Enforce `Active`. Branch inclusion `~DEFAULT_BRANCH`. Tick **Restrict force pushes** (`non_fast_forward`) and **Restrict deletions** (`deletion`). Leave unticked: *Restrict updates*, *Require a pull request before merging*, *Require signed commits*, *Require linear history*, *Require status checks to pass*. `bypass_actors` `RepositoryRole`/`actor_id 1` = Administrators, so Dan keeps a recovery path; omit it for no bypass. Applies to the default branch only, so Dependabot and feature branches stay freely pushable and deletable.
+UI equivalent: Settings -> Rules -> Rulesets -> Add. Target `Branches`, Enforce `Active`. Branch inclusion `~DEFAULT_BRANCH`. Tick **Restrict force pushes** (`non_fast_forward`) and **Restrict deletions** (`deletion`). Leave unticked: *Restrict updates*, *Require a pull request before merging*, *Require signed commits*, *Require linear history*, *Require status checks to pass*. `bypass_actors` `RepositoryRole`/`actor_id 1` = Administrators, so owner keeps a recovery path; omit it for no bypass. Applies to the default branch only, so Dependabot and feature branches stay freely pushable and deletable.
 
-## Dan decisions
+## owner decisions
 
 - Whether to apply the ruleset above on this repo as the trial (Hermes will not apply it).
-- Confirm MIT is the intended license for a free templates repo that funnels to paid BrainStack products; other in-scope repos still have **no** license at all and license choice remains Dan's.
+- Confirm MIT is the intended license for a free templates repo that funnels to paid BrainStack products; other in-scope repos still have **no** license at all and license choice remains owner's.
 - Stale branches `add-support-section` and `ci-audit-2026-12-21` (both 5 days old, look merged) - delete or keep? Not touched here.
 
 ## Rollback
